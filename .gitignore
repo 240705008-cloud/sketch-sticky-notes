@@ -1,0 +1,17 @@
+# dependensi
+node_modules/
+desktop-shell/node_modules/
+
+# log & file sementara
+server.log
+*.log
+npm-debug.log*
+
+# data lokal / profil
+desktop-shell/electron-data/
+*.lnk
+
+# OS
+Thumbs.db
+Desktop.ini
+.DS_Store
