@@ -1,6 +1,6 @@
 # Sketch Sticky Notes — Versi Mobile (Expo Go)
 
-Versi mobile dari **Catatan Target / Sketch Sticky Notes**, dibangun dengan React Native + Expo SDK 58 dan dijalankan langsung lewat aplikasi **Expo Go**.
+Versi mobile dari **Catatan Target / Sketch Sticky Notes**, dibangun dengan React Native + Expo SDK 58 dan dijalankan langsung lewat aplikasi **Expo Go**. Logika data & helper-nya berasal dari inti bersama di `../shared/core.js`.
 
 ## ✨ Fitur
 
@@ -28,22 +28,21 @@ Versi mobile dari **Catatan Target / Sketch Sticky Notes**, dibangun dengan Reac
 
 ## 🚀 Menjalankan di Expo Go
 
-1. Install dependensi:
+Dari root repo:
 
-   ```bash
-   cd mobile
-   npm install
-   ```
+```bash
+npm run install:mobile
+npm run mobile
+```
 
-2. Jalankan server Expo:
+Atau manual di folder ini:
 
-   ```bash
-   npm start
-   ```
+```bash
+npm install
+npm start
+```
 
-3. Pindai QR code di terminal dengan aplikasi **Expo Go** (Android: *Scan QR code*, iOS: Kamera).
-
-Jika ponsel dan komputer tidak berada di jaringan yang sama:
+Pindai QR code di terminal dengan aplikasi **Expo Go** (Android: *Scan QR code*, iOS: Kamera). Jika ponsel dan komputer tidak berada di jaringan yang sama, gunakan mode tunnel:
 
 ```bash
 npm run tunnel
@@ -56,12 +55,13 @@ mobile/
 ├── App.js                    # Root: font, penyimpanan, navigasi papan <-> dashboard
 ├── app.json                  # Konfigurasi Expo
 ├── index.js                  # registerRootComponent
+├── metro.config.js           # watchFolders ke ../shared (inti bersama)
 ├── assets/                   # Ikon aplikasi, splash, brand
 └── src/
-    ├── theme.js              # Palet tema terang & gelap, font Caveat, bayangan sketsa
+    ├── data.js               # Wrapper tipis -> ../../shared/core.js
+    ├── storage.js            # AsyncStorage load/save (kunci dari shared/core.js)
+    ├── theme.js              # Palet tema terang & gelap + warna dari shared/core.js
     ├── ThemeContext.js       # Context tema aktif untuk seluruh komponen
-    ├── data.js               # Data default, helper HTML/teks/tanggal, normalisasi state
-    ├── storage.js            # AsyncStorage load/save (catatan, dashboard, tema)
     ├── editorHtml.js         # Dokumen WebView contenteditable (warna mengikuti tema)
     └── components/
         ├── Board.js          # Papan sticky notes + toolbar + grid kertas
@@ -73,6 +73,8 @@ mobile/
         ├── PromptModal.js    # Modal tambah/ganti nama bagian
         └── ThemeModal.js     # Modal pemilih tema (Terang / Gelap / Ikuti Sistem)
 ```
+
+> `shared/core.js` berada di luar folder `mobile/` dan diakses lewat `metro.config.js` (`watchFolders`). Jangan hapus folder `shared/` saat menjalankan aplikasi mobile.
 
 ## 📝 Catatan Teknis
 

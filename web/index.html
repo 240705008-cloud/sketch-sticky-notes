@@ -676,13 +676,21 @@
 
 <div id="toast" role="status" aria-live="polite"></div>
 
+<script src="../shared/core.js"></script>
 <script>
 (() => {
+  // Logika & data bersama untuk web, desktop, dan mobile ada di shared/core.js
+  const {
+    STORAGE_KEYS, NOTE_COLORS, SEC_COLORS, NOTE_INK, HOME, BOARD,
+    uid, escHtml, htmlToText, fmtDate, wordCount, pagePreview,
+    createPageNote, defaultNotes, defaultDashState, normalizeDashState, CHECKLIST_HTML,
+  } = window.SketchCore;
+
   const board = document.getElementById('board');
   const countEl = document.getElementById('count');
-  const KEY = 'sketch-sticky-notes-v1';
-  const COLORS = ['#ffe066','#ffd166','#ef8354','#f4a261','#90be6d','#fec89a','#ffadad','#c9ec95','#a0c4ff'];
-  const INK = '#2b2620';
+  const KEY = STORAGE_KEYS.NOTES;
+  const COLORS = NOTE_COLORS;
+  const INK = NOTE_INK;
 
   let notes = [];
   let zTop = 10;
@@ -693,16 +701,12 @@
       const raw = localStorage.getItem(KEY);
       notes = raw ? JSON.parse(raw) : [];
     }catch(e){ notes = []; }
-    if(!notes.length){
-      // contoh awal
-      notes.push({ id:uid(), x:120, y:150, rot:-2, color:'#ffe066', text:'Target minggu ini:\n• Selesai revise laporan\n• Olahraga 3x' });
-      notes.push({ id:uid(), x:430, y:260, rot:2.5, color:'#a0c4ff', text:'Hal penting: jangan lupa deadline hari Jumat!' });
-    }
+    if(!Array.isArray(notes)) notes = [];
+    if(!notes.length) notes = defaultNotes();
   }
   function save(){
     try{ localStorage.setItem(KEY, JSON.stringify(notes)); }catch(e){}
   }
-  function uid(){ return 'n'+Date.now()+Math.random().toString(36).slice(2,7); }
 
   // ---------- render ----------
   function render(){
@@ -853,36 +857,13 @@
   // ============================================================
   //  DASHBOARD (gaya OneNote: bagian -> halaman -> editor)
   // ============================================================
-  const HOME = '__home';
-  const BOARD = '__board';
-  const DASH_KEY = 'sketch-dashboard-v1';
-  const SEC_COLORS = ['#ffd166','#ffadad','#a0c4ff','#c9ec95','#fec89a','#d0bfff','#90e0ef','#ffc6ff'];
+  const DASH_KEY = STORAGE_KEYS.DASHBOARD;
   const $ = id => document.getElementById(id);
 
   let dashState = null;
   let dashSaveTimer = null;
   let toastTimer = null;
 
-  function escHtml(s){
-    return String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-  }
-  function htmlToText(html){
-    const d = document.createElement('div');
-    d.innerHTML = (html || '')
-      .replace(/<br\s*\/?>/gi, ' ')
-      .replace(/<\/(p|div|h[1-6]|li|blockquote|ul|ol|tr)>/gi, ' ');
-    return (d.textContent || '').replace(/\u00a0/g,' ').replace(/\s+/g,' ').trim();
-  }
-  function fmtDate(ts){
-    if(!ts) return '-';
-    try{
-      return new Date(ts).toLocaleString('id-ID', {day:'numeric', month:'short', year:'numeric', hour:'2-digit', minute:'2-digit'});
-    }catch(e){ return new Date(ts).toLocaleString(); }
-  }
-  function wordCount(text){
-    const t = (text || '').trim();
-    return t ? t.split(/\s+/).length : 0;
-  }
   function toast(msg){
     const t = $('toast');
     t.textContent = msg;
@@ -891,45 +872,10 @@
     toastTimer = setTimeout(() => t.classList.remove('show'), 2300);
   }
 
-  function defaultDashState(){
-    const t = Date.now();
-    const sTarget = uid(), sIde = uid(), sJurnal = uid();
-    return {
-      activeSection: HOME,
-      activePage: null,
-      sections: [
-        { id: sTarget, name: 'Target', color: '#ffd166' },
-        { id: sIde, name: 'Ide', color: '#a0c4ff' },
-        { id: sJurnal, name: 'Jurnal', color: '#c9ec95' }
-      ],
-      pages: [
-        {
-          id: uid(), sectionId: sTarget, title: 'Target Minggu Ini', created: t, updated: t,
-          html: '<h2>Fokus Minggu Ini</h2><p>Tiga hal yang paling penting untuk diselesaikan:</p><ul class="todo-list"><li><input type="checkbox" contenteditable="false"><span>Selesaikan revisi laporan</span></li><li><input type="checkbox" contenteditable="false"><span>Olahraga 3x</span></li><li><input type="checkbox" contenteditable="false"><span>Review keuangan bulanan</span></li></ul><blockquote>Sedikit progres setiap hari lebih baik daripada sempurna tapi tertunda.</blockquote>'
-        },
-        {
-          id: uid(), sectionId: sTarget, title: 'Target Bulan Ini', created: t, updated: t - 3600000,
-          html: '<h2>Target Bulan Ini</h2><ul><li>Menabung 20% dari pemasukan</li><li>Menyelesaikan satu buku</li><li>Belajar hal baru tiap minggu</li></ul>'
-        },
-        {
-          id: uid(), sectionId: sIde, title: 'Ide Konten', created: t, updated: t - 7200000,
-          html: '<h2>Ide Konten</h2><p>Kumpulan ide yang bisa dikembangkan kapan saja:</p><ul><li>Tutorial membuat sticky notes sendiri</li><li>Tips produktivitas mingguan</li><li>Behind the scene proyek</li></ul>'
-        },
-        {
-          id: uid(), sectionId: sJurnal, title: 'Jurnal Hari Ini', created: t, updated: t - 10800000,
-          html: '<h2>Jurnal Hari Ini</h2><p>Hari ini saya ingin lebih fokus pada hal yang benar-benar penting.</p><blockquote>Yang penting bukan sibuk, tapi selesai.</blockquote><p><b>Syukur:</b> masih diberi waktu untuk belajar hal baru.</p>'
-        }
-      ]
-    };
-  }
-
   function loadDashState(){
     try{
       const raw = localStorage.getItem(DASH_KEY);
-      if(raw){
-        const d = JSON.parse(raw);
-        if(d && Array.isArray(d.sections) && Array.isArray(d.pages)) return d;
-      }
+      if(raw) return normalizeDashState(JSON.parse(raw));
     }catch(e){}
     return defaultDashState();
   }
@@ -989,11 +935,6 @@
   }
 
   // ---------- kolom halaman ----------
-  function pagePreview(p){
-    const txt = htmlToText(p.html);
-    return txt ? txt.slice(0, 70) + (txt.length > 70 ? '…' : '') : '(kosong)';
-  }
-
   function renderPages(){
     const sec = getSection(dashState.activeSection);
     const q = ($('dashSearch').value || '').trim().toLowerCase();
@@ -1033,7 +974,7 @@
       el.innerHTML =
         '<button type="button" class="page-del" title="Hapus halaman">✕</button>' +
         '<div class="pt">' + escHtml(p.title || '(Tanpa judul)') + '</div>' +
-        '<div class="pp">' + escHtml(pagePreview(p)) + '</div>' +
+        '<div class="pp">' + escHtml(pagePreview(p, 70)) + '</div>' +
         '<div class="pd">' + (q && secOf ? escHtml(secOf.name) + ' • ' : '') + escHtml(fmtDate(p.updated)) + '</div>';
       el.addEventListener('click', e => {
         if(e.target.closest('.page-del')) return;
@@ -1162,17 +1103,11 @@
     commitActivePage();
     const p = getPage(dashState.activePage);
     if(!p){ toast('Pilih halaman dulu untuk ditempel'); return; }
-    const title = (p.title || '').trim();
-    const body = htmlToText(p.html).trim();
-    const text = ((title ? title + '\n' : '') + body).trim() || '(Halaman kosong)';
-    const n = {
-      id: uid(),
-      x: 60 + Math.random() * Math.max(60, window.innerWidth - 420),
-      y: 110 + Math.random() * Math.max(60, window.innerHeight - 420),
-      rot: +(Math.random() * 7 - 3.5).toFixed(1),
-      color: COLORS[Math.floor(Math.random() * COLORS.length)],
-      text: text.slice(0, 280)
-    };
+    const n = createPageNote(
+      p,
+      60 + Math.random() * Math.max(60, window.innerWidth - 420),
+      110 + Math.random() * Math.max(60, window.innerHeight - 420)
+    );
     notes.push(n);
     save();
     render();
@@ -1292,8 +1227,7 @@
   }
 
   function insertChecklist(){
-    document.execCommand('insertHTML', false,
-      '<ul class="todo-list"><li><input type="checkbox" contenteditable="false"><span>Tugas baru</span></li></ul>');
+    document.execCommand('insertHTML', false, CHECKLIST_HTML);
   }
 
   function bindDashboardEvents(){

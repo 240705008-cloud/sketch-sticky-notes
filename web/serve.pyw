@@ -1,6 +1,9 @@
 """
 Hosting lokal (127.0.0.1:8765) untuk versi web Sketch Sticky Notes.
-Dijalankan tanpa jendela console:  pythonw serve.pyw
+Dijalankan tanpa jendela console:  pythonw web\\serve.pyw
+
+Server melayani root repo supaya web/index.html bisa memuat
+../shared/core.js yang sama dengan platform lain.
 """
 
 import http.server
@@ -8,7 +11,8 @@ import os
 import socketserver
 import sys
 
-BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+WEB_DIR = os.path.dirname(os.path.abspath(__file__))
+BASE_DIR = os.path.dirname(WEB_DIR)
 PORT = 8765
 LOG_FILE = os.path.join(BASE_DIR, "server.log")
 

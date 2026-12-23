@@ -1,9 +1,10 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
+import core from '../../shared/core';
 
-// Kunci penyimpanan sama dengan versi web, memudahkan sinkronisasi/ekspor-impor nanti
-export const NOTES_KEY = 'sketch-sticky-notes-v1';
-export const DASH_KEY = 'sketch-dashboard-v1';
-export const THEME_KEY = 'sketch-theme-pref-v1';
+// Kunci penyimpanan berasal dari shared/core.js (sama dengan versi web & desktop)
+export const NOTES_KEY = core.STORAGE_KEYS.NOTES;
+export const DASH_KEY = core.STORAGE_KEYS.DASHBOARD;
+export const THEME_KEY = core.STORAGE_KEYS.THEME;
 
 export async function loadNotes() {
   try {

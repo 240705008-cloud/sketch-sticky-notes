@@ -23,12 +23,10 @@ import {
   saveThemePref,
 } from './src/storage';
 import {
+  createPageNote,
   defaultNotes,
   defaultDashState,
   normalizeDashState,
-  pageToStickyText,
-  randomNoteColor,
-  uid,
 } from './src/data';
 import { DEFAULT_THEME_PREF, resolveTheme } from './src/theme';
 
@@ -84,7 +82,7 @@ function AppInner({ fontsReady }) {
         loadThemePref(),
       ]);
       if (cancelled) return;
-      setNotes(Array.isArray(savedNotes) ? savedNotes : defaultNotes());
+      setNotes(Array.isArray(savedNotes) ? savedNotes : defaultNotes({ compact: true }));
       if (savedDash) setDash(normalizeDashState(savedDash));
       if (savedTheme) setThemePref(savedTheme);
       setHydrated(true);
@@ -162,14 +160,11 @@ function AppInner({ fontsReady }) {
 
   const pinPage = useCallback(
     (page) => {
-      const note = {
-        id: uid(),
-        x: 12 + Math.round(Math.random() * 40),
-        y: 16 + Math.round(Math.random() * 90),
-        rot: +(Math.random() * 7 - 3.5).toFixed(1),
-        color: randomNoteColor(),
-        text: pageToStickyText(page),
-      };
+      const note = createPageNote(
+        page,
+        12 + Math.round(Math.random() * 40),
+        16 + Math.round(Math.random() * 90)
+      );
       setNotes((prev) => [...prev, note]);
       showToast('Halaman ditempel ke Papan Tempel 📌');
     },

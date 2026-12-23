@@ -1,3 +1,5 @@
+import { CHECKLIST_HTML } from './data';
+
 // Dokumen HTML untuk WebView editor halaman (contenteditable).
 // Format HTML yang dihasilkan kompatibel dengan versi web/desktop.
 // Warna mengikuti tema aktif (terang / gelap).
@@ -69,6 +71,7 @@ export function buildEditorHtml(c) {
 <div id="editor" contenteditable="true" spellcheck="false" data-placeholder="Tulis catatanmu di sini..."></div>
 <script>
 (function () {
+  var CHECKLIST_HTML = ${JSON.stringify(CHECKLIST_HTML)};
   var editor = document.getElementById('editor');
   var savedRange = null;
 
@@ -141,11 +144,7 @@ export function buildEditorHtml(c) {
       editor.focus();
       restoreSelection();
       if (data.cmd === 'insertChecklist') {
-        document.execCommand(
-          'insertHTML',
-          false,
-          '<ul class="todo-list"><li><input type="checkbox" contenteditable="false"><span>Tugas baru</span></li></ul>'
-        );
+        document.execCommand('insertHTML', false, CHECKLIST_HTML);
       } else {
         document.execCommand(data.cmd, false, data.value || null);
       }

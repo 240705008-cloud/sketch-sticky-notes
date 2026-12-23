@@ -1,14 +1,16 @@
 # dependensi
 node_modules/
-desktop-shell/node_modules/
+desktop/node_modules/
 
 # log & file sementara
 server.log
 *.log
 npm-debug.log*
+__pycache__/
+*.pyc
 
 # data lokal / profil
-desktop-shell/electron-data/
+desktop/electron-data/
 *.lnk
 
 # OS

@@ -2,7 +2,7 @@
   "name": "sketch-sticky-notes-desktop",
   "version": "1.0.0",
   "private": true,
-  "description": "Sketch Sticky Notes desktop overlay - UI identik dengan versi web",
+  "description": "Sketch Sticky Notes desktop overlay (Electron) - memakai UI web & shared core yang sama",
   "main": "main.js",
   "scripts": {
     "start": "electron ."

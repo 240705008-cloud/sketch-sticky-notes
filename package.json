@@ -1,0 +1,15 @@
+{
+  "name": "sketch-sticky-notes",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Sketch Sticky Notes - satu codebase untuk web, desktop (Electron), dan mobile (Expo)",
+  "license": "MIT",
+  "scripts": {
+    "web": "py -3 web/serve.pyw",
+    "desktop": "npm --prefix desktop start",
+    "mobile": "npm --prefix mobile start",
+    "mobile:tunnel": "npm --prefix mobile run tunnel",
+    "install:desktop": "npm --prefix desktop install",
+    "install:mobile": "npm --prefix mobile install"
+  }
+}

@@ -1,34 +1,13 @@
+import core from '../../shared/core';
+
 // Font tulisan tangan (dimuat dari @expo-google-fonts/caveat)
 export const HAND = 'Caveat_700Bold';
 export const HAND_REG = 'Caveat_400Regular';
 
-// Tinta gelap tetap untuk kertas sticky note & kartu bagian berwarna
-export const NOTE_INK = '#2b2620';
-
-// Warna catatan tempel (sama persis dengan COLORS di versi web)
-export const NOTE_COLORS = [
-  '#ffe066',
-  '#ffd166',
-  '#ef8354',
-  '#f4a261',
-  '#90be6d',
-  '#fec89a',
-  '#ffadad',
-  '#c9ec95',
-  '#a0c4ff',
-];
-
-// Warna bagian dashboard (sama persis dengan SEC_COLORS di versi web)
-export const SEC_COLORS = [
-  '#ffd166',
-  '#ffadad',
-  '#a0c4ff',
-  '#c9ec95',
-  '#fec89a',
-  '#d0bfff',
-  '#90e0ef',
-  '#ffc6ff',
-];
+// Warna & tinta berasal dari shared/core.js (sama dengan web & desktop)
+export const NOTE_INK = core.NOTE_INK;
+export const NOTE_COLORS = core.NOTE_COLORS;
+export const SEC_COLORS = core.SEC_COLORS;
 
 const LIGHT_COLORS = {
   // dasar

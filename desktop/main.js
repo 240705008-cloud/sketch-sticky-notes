@@ -1,6 +1,6 @@
 // Sketch Sticky Notes - desktop overlay (Electron)
-// Menampilkan file HTML yang SAMA dengan versi web, sebagai lapisan transparan
-// di atas desktop. Area kosong tembus klik; catatan & toolbar tetap interaktif.
+// Menampilkan UI web bersama (web/index.html + shared/core.js) sebagai lapisan
+// transparan di atas desktop. Area kosong tembus klik; catatan & toolbar interaktif.
 
 const { app, BrowserWindow, ipcMain, screen } = require('electron');
 const path = require('path');
@@ -37,7 +37,7 @@ function createWindow() {
     title: 'Sketch Sticky Notes',
     icon: path.join(__dirname, '..', 'app-icon.ico'),
     webPreferences: {
-      preload: path.join(__dirname, 'overlay-preload.js'),
+      preload: path.join(__dirname, 'preload.js'),
       contextIsolation: false,
       nodeIntegration: false,
       sandbox: false,
@@ -49,7 +49,7 @@ function createWindow() {
   // Tetap di atas semua jendela (termasuk saat aplikasi lain di-maximize)
   win.setAlwaysOnTop(true, 'screen-saver');
 
-  const htmlFile = path.join(__dirname, '..', 'sticky-notes-target.html');
+  const htmlFile = path.join(__dirname, '..', 'web', 'index.html');
   const openDashboard = process.argv.includes('--open-dashboard');
   win.loadURL(pathToFileURL(htmlFile).href + (openDashboard ? '#dashboard' : ''));
 

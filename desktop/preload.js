@@ -4,25 +4,25 @@
 // - Mengatur klik-tembus: hanya area catatan & toolbar yang menangkap mouse
 
 const { ipcRenderer } = require('electron');
+const { STORAGE_KEYS, uid } = require('../shared/core.js');
 
-const STORAGE_KEY = 'sketch-sticky-notes-v1';
+const STORAGE_KEY = STORAGE_KEYS.NOTES;
 
 // ---------- data awal (kalau belum ada): posisi di sisi kanan layar ----------
 try {
   if (!localStorage.getItem(STORAGE_KEY)) {
     const sw = (typeof screen !== 'undefined' && screen.availWidth) ? screen.availWidth : 1920;
-    const now = Date.now();
     const initial = [
       {
-        id: 'n' + now + 'a',
+        id: uid(),
         x: Math.max(40, sw - 300),
         y: 90,
         rot: -2,
         color: '#ffe066',
-        text: 'Target minggu ini:\n• Selesai revise laporan\n• Olahraga 3x',
+        text: 'Target minggu ini:\n• Selesai revisi laporan\n• Olahraga 3x',
       },
       {
-        id: 'n' + (now + 1) + 'b',
+        id: uid(),
         x: Math.max(40, sw - 590),
         y: 175,
         rot: 2.5,

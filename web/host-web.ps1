@@ -5,9 +5,10 @@
 
 $ErrorActionPreference = "Stop"
 
-$dir  = Split-Path -Parent $MyInvocation.MyCommand.Path
-$port = 8765
-$url  = "http://127.0.0.1:$port/sticky-notes-target.html"
+$webDir  = Split-Path -Parent $MyInvocation.MyCommand.Path
+$rootDir = Split-Path -Parent $webDir
+$port    = 8765
+$url     = "http://127.0.0.1:$port/web/index.html"
 
 function Test-WebHost {
     try {
@@ -32,11 +33,11 @@ if (-not (Test-WebHost)) {
         $cmd0 = Get-Command pythonw -ErrorAction SilentlyContinue
         if ($cmd0) { $pythonw = $cmd0.Source }
     }
-    if (-not $pythonw) { throw "Python tidak ditemukan. Jalankan hosting dengan cara lain (mis. 'py -3 -m http.server $port')." }
+    if (-not $pythonw) { throw "Python tidak ditemukan. Jalankan hosting dengan cara lain (mis. 'py -3 -m http.server $port' dari root repo)." }
 
     # Jalankan lewat WMI supaya proses tetap hidup walau jendela skrip ditutup
-    $cmd = "`"$pythonw`" `"$dir\serve.pyw`""
-    Invoke-CimMethod -ClassName Win32_Process -MethodName Create -Arguments @{ CommandLine = $cmd; CurrentDirectory = $dir } | Out-Null
+    $cmd = "`"$pythonw`" `"$webDir\serve.pyw`""
+    Invoke-CimMethod -ClassName Win32_Process -MethodName Create -Arguments @{ CommandLine = $cmd; CurrentDirectory = $rootDir } | Out-Null
 
     for ($i = 0; $i -lt 40; $i++) {
         Start-Sleep -Milliseconds 150
