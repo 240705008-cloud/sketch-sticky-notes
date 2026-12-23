@@ -28,6 +28,14 @@ Semua platform berbagi **satu inti bersama** di `shared/core.js`: konstanta warn
 - **📌 Tempel ke Papan**: ubah halaman catatan menjadi sticky note di papan tempel.
 - Data dashboard tersimpan otomatis dengan kunci `sketch-dashboard-v1`.
 
+### Tampilan: Tema Warna & Tipografi (web + desktop)
+
+- Tombol **🎨 Tema & Font** di papan tempel dan **🎨 Tema** di header dashboard membuka panel pengaturan tampilan.
+- **8 tema warna siap pakai**: Ungu Klasik, Terang Biru, Gelap Malam, Krem Hangat, Hijau Mint, Merah Muda, Biru Samudra, dan Senja Oranye.
+- **Font tulisan**: font isi/antarmuka dan font judul/catatan tempel bisa dipilih terpisah (Sistem/Segoe UI, Tulisan Tangan/Segoe Print, Comic Sans MS, Georgia, Trebuchet MS, Verdana, Arial, Courier New).
+- **Ukuran & gaya**: ukuran teks catatan (12–24px), jarak baris (1.2–2.2), ukuran tulisan sticky note (12–24px), dan ketebalan teks (Normal–Tebal), lengkap dengan pratinjau langsung.
+- Pengaturan tersimpan otomatis di perangkat dengan kunci `sketch-appearance-v1`; tombol **Reset ke Default** mengembalikan tampilan awal.
+
 ### Versi Desktop (Electron overlay)
 - Tampil sebagai lapisan transparan di atas desktop; area kosong **tembus klik**.
 - Catatan & toolbar tetap interaktif dan selalu tampil di atas jendela lain.
@@ -104,6 +112,21 @@ npm run desktop
 # atau manual: cd desktop && npm install && npm start
 ```
 
+### Membuat Installer Windows (untuk dibagikan ke pihak lain)
+
+```bash
+npm run build:desktop
+# atau: cd desktop && npm run dist
+```
+
+Hasil build ada di `desktop/dist/`:
+
+- **`Sketch-Sticky-Notes-Setup-1.1.0.exe`** — installer Windows (x64). Bisa di-install per pengguna tanpa hak admin, membuat shortcut Desktop & Start Menu, dan punya uninstaller.
+- **`Sketch-Sticky-Notes-Portable-1.1.0.exe`** — versi portabel, cukup dijalankan langsung tanpa install.
+- `win-unpacked/` — aplikasi hasil unpack (untuk pengecekan).
+
+Installer bersifat **self-contained** (tidak perlu Node.js, Python, atau internet). Karena belum ditandatangani dengan sertifikat code-signing berbayar, Windows SmartScreen mungkin menampilkan peringatan *"Windows protected your PC"* — pengguna cukup memilih **More info → Run anyway**. Data tetap tersimpan lokal di `%APPDATA%\SketchStickyNotes\electron-data`.
+
 Jika binary Electron belum terunduh setelah `npm install`:
 
 ```bash
@@ -136,7 +159,8 @@ Catatan:
 
 | Bagian | Isi |
 |---|---|
-| `STORAGE_KEYS` | `sketch-sticky-notes-v1`, `sketch-dashboard-v1`, `sketch-theme-pref-v1` |
+| `STORAGE_KEYS` | `sketch-sticky-notes-v1`, `sketch-dashboard-v1`, `sketch-theme-pref-v1`, `sketch-appearance-v1` |
+| `THEME_PRESETS`, `FONT_FAMILIES`, `FONT_WEIGHTS`, `defaultAppearance`, `normalizeAppearance` | Data & helper tema warna serta pengaturan font web/desktop |
 | `NOTE_COLORS`, `SEC_COLORS`, `NOTE_INK` | Palet warna catatan, bagian, dan tinta |
 | `HOME`, `BOARD`, `CHECKLIST_HTML` | Konstanta dashboard & snippet checklist editor |
 | `uid`, `escHtml`, `htmlToText`, `fmtDate`, `wordCount`, `pagePreview`, `pageToStickyText` | Helper teks & format |
@@ -154,6 +178,7 @@ Semua data disimpan lokal di perangkat (tanpa server/internet):
 |---|---|---|---|
 | Sticky notes (`sketch-sticky-notes-v1`) | `localStorage` browser | `%APPDATA%\SketchStickyNotes\electron-data` | `AsyncStorage` perangkat |
 | Dashboard (`sketch-dashboard-v1`) | `localStorage` browser | sama seperti di atas | `AsyncStorage` perangkat |
+| Tema & font (`sketch-appearance-v1`) | `localStorage` browser | `%APPDATA%\SketchStickyNotes\electron-data` | – |
 | Preferensi tema (`sketch-theme-pref-v1`) | – | – | `AsyncStorage` perangkat |
 
 > Semua platform memakai kunci & struktur data yang sama, sehingga format catatan/halaman kompatibel.

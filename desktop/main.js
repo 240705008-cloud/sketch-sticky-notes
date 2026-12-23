@@ -14,6 +14,11 @@ app.setPath(
 
 let win = null;
 
+// Saat dikemas (electron-builder), file web/ dan shared/ berada di dalam app.asar
+// tepat di samping main.js. Saat dijalankan dari repo (npm start), keduanya ada
+// di folder induk (root repo).
+const baseDir = app.isPackaged ? __dirname : path.join(__dirname, '..');
+
 function createWindow() {
   const { workArea } = screen.getPrimaryDisplay();
 
@@ -35,7 +40,7 @@ function createWindow() {
     show: false,
     backgroundColor: '#00000000',
     title: 'Sketch Sticky Notes',
-    icon: path.join(__dirname, '..', 'app-icon.ico'),
+    icon: path.join(baseDir, 'app-icon.ico'),
     webPreferences: {
       preload: path.join(__dirname, 'preload.js'),
       contextIsolation: false,
@@ -49,7 +54,7 @@ function createWindow() {
   // Tetap di atas semua jendela (termasuk saat aplikasi lain di-maximize)
   win.setAlwaysOnTop(true, 'screen-saver');
 
-  const htmlFile = path.join(__dirname, '..', 'web', 'index.html');
+  const htmlFile = path.join(baseDir, 'web', 'index.html');
   const openDashboard = process.argv.includes('--open-dashboard');
   win.loadURL(pathToFileURL(htmlFile).href + (openDashboard ? '#dashboard' : ''));
 

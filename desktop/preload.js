@@ -3,8 +3,12 @@
 // - Menambah tombol "Keluar" di toolbar
 // - Mengatur klik-tembus: hanya area catatan & toolbar yang menangkap mouse
 
+const fs = require('fs');
+const path = require('path');
 const { ipcRenderer } = require('electron');
-const { STORAGE_KEYS, uid } = require('../shared/core.js');
+// Saat dikemas (app.asar) core.js ada di ./shared; saat dari repo di ../shared.
+const corePath = path.join(__dirname, 'shared', 'core.js');
+const { STORAGE_KEYS, uid } = require(fs.existsSync(corePath) ? corePath : path.join(__dirname, '..', 'shared', 'core.js'));
 
 const STORAGE_KEY = STORAGE_KEYS.NOTES;
 
@@ -51,9 +55,14 @@ function dashboardOpen() {
   return !!(d && !d.classList.contains('hidden'));
 }
 
+function appearanceOpen() {
+  const m = document.getElementById('appearanceModal');
+  return !!(m && !m.classList.contains('hidden'));
+}
+
 function isOverUI(x, y) {
-  // saat dashboard terbuka, seluruh jendela bersifat interaktif seperti aplikasi biasa
-  if (dashboardOpen()) return true;
+  // saat dashboard atau modal pengaturan terbuka, seluruh jendela interaktif
+  if (dashboardOpen() || appearanceOpen()) return true;
   const el = document.elementFromPoint(x, y);
   if (!el || !el.closest) return false;
   return !!el.closest('#toolbar, .note');

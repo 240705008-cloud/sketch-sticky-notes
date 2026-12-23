@@ -1,6 +1,6 @@
 {
   "name": "sketch-sticky-notes",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "private": true,
   "description": "Sketch Sticky Notes - satu codebase untuk web, desktop (Electron), dan mobile (Expo)",
   "license": "MIT",
@@ -10,6 +10,9 @@
     "mobile": "npm --prefix mobile start",
     "mobile:tunnel": "npm --prefix mobile run tunnel",
     "install:desktop": "npm --prefix desktop install",
-    "install:mobile": "npm --prefix mobile install"
+    "install:mobile": "npm --prefix mobile install",
+    "build:desktop": "npm --prefix desktop run dist",
+    "build:desktop:installer": "npm --prefix desktop run dist:nsis",
+    "build:desktop:portable": "npm --prefix desktop run dist:portable"
   }
 }

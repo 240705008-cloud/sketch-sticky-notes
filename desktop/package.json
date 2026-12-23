@@ -1,13 +1,78 @@
 {
   "name": "sketch-sticky-notes-desktop",
-  "version": "1.0.0",
+  "productName": "Sketch Sticky Notes",
+  "version": "1.1.0",
   "private": true,
   "description": "Sketch Sticky Notes desktop overlay (Electron) - memakai UI web & shared core yang sama",
+  "author": "240705008-cloud",
+  "license": "MIT",
   "main": "main.js",
   "scripts": {
-    "start": "electron ."
+    "start": "electron .",
+    "dist": "electron-builder --win",
+    "dist:nsis": "electron-builder --win nsis",
+    "dist:portable": "electron-builder --win portable"
   },
   "devDependencies": {
-    "electron": "45.8.2"
+    "electron": "45.8.2",
+    "electron-builder": "^26.18.0"
+  },
+  "build": {
+    "appId": "com.sketchstickynotes.desktop",
+    "productName": "Sketch Sticky Notes",
+    "copyright": "Copyright © 2026 240705008-cloud",
+    "directories": {
+      "output": "dist",
+      "buildResources": "build-resources"
+    },
+    "files": [
+      "main.js",
+      "preload.js",
+      {
+        "from": "../web",
+        "to": "web",
+        "filter": ["index.html"]
+      },
+      {
+        "from": "../shared",
+        "to": "shared",
+        "filter": ["core.js"]
+      },
+      {
+        "from": "..",
+        "to": ".",
+        "filter": ["app-icon.ico", "app-icon.png"]
+      }
+    ],
+    "asar": true,
+    "win": {
+      "icon": "../app-icon.ico",
+      "target": [
+        {
+          "target": "nsis",
+          "arch": ["x64"]
+        },
+        {
+          "target": "portable",
+          "arch": ["x64"]
+        }
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowElevation": true,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Sketch Sticky Notes",
+      "uninstallDisplayName": "Sketch Sticky Notes",
+      "runAfterFinish": true,
+      "deleteAppDataOnUninstall": false,
+      "artifactName": "Sketch-Sticky-Notes-Setup-${version}.${ext}"
+    },
+    "portable": {
+      "artifactName": "Sketch-Sticky-Notes-Portable-${version}.${ext}"
+    }
   }
 }

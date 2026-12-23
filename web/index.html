@@ -564,6 +564,307 @@
     #pageEditor{ padding:16px 16px 24px; }
     #dashHome{ padding:16px 16px 30px; }
   }
+
+  /* ============================================================
+     TEMA WARNA & TIPOGRAFI (diatur lewat modal 🎨 Tema & Font)
+     ============================================================ */
+  :root{
+    --ui-font:'Segoe UI', Tahoma, sans-serif;
+    --heading-font:'Segoe Print','Comic Sans MS',cursive;
+    --body-font-size:15.5px;
+    --body-line-height:1.7;
+    --body-font-weight:400;
+    --note-font-size:15px;
+  }
+  html[data-theme-dark="1"]{ color-scheme:dark; }
+
+  /* toolbar papan */
+  #toolbar{
+    background:var(--toolbar-bg);
+    border-color:var(--border-strong);
+    color:var(--ui-ink);
+    box-shadow:3px 3px 0 var(--shadow);
+    font-family:var(--ui-font);
+  }
+  #toolbar h1{ font-family:var(--ui-font); color:var(--ui-ink); }
+  #toolbar button{
+    font-family:var(--ui-font);
+    border-color:var(--border-strong);
+    background:var(--surface);
+    color:var(--ui-ink);
+  }
+  #toolbar button:hover{ background:var(--accent-hover); }
+  #toolbar button.primary{ background:var(--highlight); color:var(--highlight-ink); }
+  #toolbar button.primary:hover{ background:var(--highlight-hover); }
+  #toolbar button#btnDash{ background:var(--accent-soft-strong); color:var(--ui-ink); }
+  #toolbar button#btnDash:hover{ background:var(--accent-hover); }
+  #toolbar button#btnAppearance{ background:var(--surface); }
+  #toolbar button#btnAppearance:hover{ background:var(--accent-hover); }
+  #toolbar button.danger:hover{ background:var(--danger-bg); color:var(--danger-ink); }
+  #toolbar .count{ color:var(--muted); }
+
+  /* dashboard */
+  #dashboard{
+    background:var(--app-bg);
+    color:var(--ui-ink);
+    font-family:var(--ui-font);
+  }
+  #dashTop{ background:linear-gradient(90deg,var(--top-a),var(--top-b)); }
+  .dash-brand{ font-family:var(--heading-font); }
+  .dash-search input{ font-family:var(--ui-font); }
+  .dash-top-btn{ font-family:var(--ui-font); }
+  .dash-top-btn.accent{ background:var(--highlight); color:var(--highlight-ink); border-color:var(--highlight); }
+  .dash-top-btn.accent:hover{ background:var(--highlight-hover); }
+  #dashSections{ background:linear-gradient(180deg,var(--rail-a),var(--rail-b)); }
+  .sec-item, .rail-add, .rail-footer{ font-family:var(--ui-font); }
+  #dashPages{ background:var(--panel); border-right-color:var(--line); }
+  .pages-sec-title{ font-family:var(--heading-font); color:var(--accent-strong); }
+  #btnAddPage{
+    font-family:var(--ui-font);
+    background:var(--highlight);
+    color:var(--highlight-ink);
+    border-color:var(--border-strong);
+  }
+  #btnAddPage:hover{ background:var(--highlight-hover); }
+  .page-item:hover{ background:var(--accent-hover); }
+  .page-item.active{
+    background:var(--surface);
+    border-left-color:var(--accent);
+    box-shadow:2px 2px 0 var(--shadow);
+  }
+  .page-item .pt{ font-family:var(--ui-font); color:var(--ui-ink); }
+  .page-item .pp{ font-family:var(--ui-font); color:var(--muted); }
+  .page-item .pd{ font-family:var(--ui-font); color:var(--faint); }
+  .page-item .page-del{ color:var(--muted); }
+  .page-item .page-del:hover{ background:var(--danger-bg); color:var(--danger-ink); }
+  .pages-empty{ font-family:var(--ui-font); color:var(--muted); }
+
+  /* editor halaman */
+  #dashMain{ background:var(--paper); }
+  #dashMain.home-mode{ background:var(--panel); }
+  #pageTitle{
+    font-family:var(--heading-font);
+    font-size:calc(var(--body-font-size) * 1.75);
+    color:var(--ui-ink);
+    border-bottom-color:var(--line);
+  }
+  #pageTitle::placeholder{ color:var(--faint); opacity:.75; }
+  .page-action{
+    font-family:var(--ui-font);
+    background:var(--surface);
+    color:var(--ui-ink);
+    border-color:var(--border-strong);
+    box-shadow:2px 2px 0 var(--shadow);
+  }
+  #btnPinPage{ background:var(--highlight); color:var(--highlight-ink); }
+  #btnPinPage:hover{ background:var(--highlight-hover); }
+  #btnDelPage:hover{ background:var(--danger-bg); color:var(--danger-ink); }
+  .page-meta{ font-family:var(--ui-font); color:var(--faint); }
+  .editor-toolbar{
+    background:var(--surface2);
+    border-color:var(--border-strong);
+    box-shadow:2px 2px 0 var(--shadow);
+  }
+  .editor-toolbar button{
+    font-family:var(--ui-font);
+    border-color:var(--line);
+    background:var(--surface);
+    color:var(--ui-ink);
+  }
+  .editor-toolbar button:hover{ background:var(--accent-hover); }
+  .editor-toolbar .sep{ background:var(--line); }
+  .editor-count{ font-family:var(--ui-font); color:var(--muted); }
+  #pageContent{
+    font-family:var(--ui-font);
+    font-size:var(--body-font-size);
+    line-height:var(--body-line-height);
+    font-weight:var(--body-font-weight);
+    color:var(--ui-ink);
+    caret-color:var(--ui-ink);
+  }
+  #pageContent:empty::before{ color:var(--faint); opacity:.75; }
+  #pageContent h2{
+    font-family:var(--heading-font);
+    font-size:calc(var(--body-font-size) * 1.4);
+    color:var(--accent-strong);
+  }
+  #pageContent h3{
+    font-family:var(--heading-font);
+    font-size:calc(var(--body-font-size) * 1.12);
+    color:var(--accent);
+  }
+  #pageContent blockquote{
+    border-left-color:var(--highlight);
+    background:var(--quote-bg);
+    color:var(--muted);
+  }
+  #pageContent .todo-list input[type="checkbox"]{ accent-color:var(--accent); }
+  #pageContent .todo-list li.done span{ color:var(--faint); }
+  #pageContent a{ color:var(--accent); }
+  #pageEmpty{ color:var(--muted); }
+  #pageEmpty h3{ font-family:var(--heading-font); color:var(--accent-strong); }
+  #pageEmpty p{ font-family:var(--ui-font); color:var(--muted); }
+  #btnEmptyNewPage{
+    font-family:var(--ui-font);
+    background:var(--highlight);
+    color:var(--highlight-ink);
+    border-color:var(--border-strong);
+    box-shadow:2px 2px 0 var(--shadow);
+  }
+
+  /* beranda */
+  .home-hero{ background:linear-gradient(120deg,var(--hero-a),var(--hero-b)); }
+  .home-hero h2{ font-family:var(--heading-font); }
+  .home-hero p{ font-family:var(--ui-font); }
+  .home-hero-actions button{
+    font-family:var(--ui-font);
+    border-color:var(--border-strong);
+    background:var(--highlight);
+    color:var(--highlight-ink);
+  }
+  .home-hero-actions button#homeOpenBoard{ background:var(--surface); color:var(--ui-ink); }
+  .stat-card, .home-card{
+    background:var(--surface);
+    border-color:var(--border-strong);
+    box-shadow:3px 3px 0 var(--shadow);
+  }
+  .stat-val{ font-family:var(--heading-font); color:var(--accent-strong); }
+  .stat-lbl{ font-family:var(--ui-font); color:var(--muted); }
+  .home-card h3{ font-family:var(--heading-font); color:var(--accent-strong); }
+  .home-empty{ font-family:var(--ui-font); color:var(--muted); }
+  .recent-item{ font-family:var(--ui-font); }
+  .recent-item:hover{ background:var(--accent-hover); }
+  .recent-title{ color:var(--ui-ink); }
+  .recent-sub, .recent-arrow{ color:var(--muted); }
+  .sec-card{
+    font-family:var(--ui-font);
+    border-color:var(--border-strong);
+    color:var(--ink);
+  }
+  .home-link-btn{ font-family:var(--ui-font); color:var(--accent); }
+  .mini-note{ font-family:var(--heading-font); color:var(--ink); }
+
+  /* sticky note & toast */
+  .note textarea{
+    font-family:var(--heading-font);
+    font-size:var(--note-font-size);
+    color:var(--ink);
+  }
+  .note .footer .time{ color:rgba(43,38,32,.5); }
+  #toast{ font-family:var(--ui-font); background:var(--toast-bg); color:var(--toast-ink); }
+
+  /* ---------- modal Tema & Tulisan ---------- */
+  .appearance-backdrop{
+    position:fixed; inset:0; z-index:25000;
+    display:flex; align-items:center; justify-content:center;
+    padding:18px; background:var(--modal-backdrop);
+    backdrop-filter:blur(3px);
+  }
+  .appearance-backdrop.hidden{ display:none; }
+  .appearance-card{
+    width:min(760px,100%); max-height:calc(100vh - 36px); overflow-y:auto;
+    background:var(--paper); color:var(--ui-ink);
+    border:2px solid var(--border-strong);
+    border-radius:18px 8px 18px 8px;
+    box-shadow:6px 6px 0 var(--shadow);
+    font-family:var(--ui-font);
+  }
+  .appearance-head{
+    display:flex; align-items:flex-start; justify-content:space-between; gap:12px;
+    padding:18px 20px 14px; border-bottom:2px dashed var(--line);
+  }
+  .appearance-card h2{
+    margin:0; font-family:var(--heading-font); font-size:24px;
+    color:var(--accent-strong); line-height:1.2;
+  }
+  .appearance-sub{ margin:4px 0 0; font-size:12.5px; color:var(--muted); line-height:1.5; }
+  .appearance-close{
+    flex:0 0 auto; width:34px; height:34px; border-radius:9px;
+    border:2px solid var(--border-strong); background:var(--surface);
+    color:var(--ui-ink); font-size:15px; font-weight:700; cursor:pointer;
+  }
+  .appearance-close:hover{ background:var(--danger-bg); color:var(--danger-ink); }
+  .appearance-body{ padding:16px 20px 6px; display:flex; flex-direction:column; gap:18px; }
+  .appearance-section h3{
+    margin:0 0 9px; font-family:var(--ui-font); font-size:11px; font-weight:700;
+    letter-spacing:1.4px; text-transform:uppercase; color:var(--muted);
+  }
+  .theme-grid{
+    display:grid; grid-template-columns:repeat(auto-fill,minmax(132px,1fr)); gap:8px;
+  }
+  .theme-card{
+    display:flex; flex-direction:column; gap:6px; padding:7px;
+    border:2px solid var(--line); border-radius:12px;
+    background:var(--surface); color:var(--ui-ink);
+    cursor:pointer; text-align:left; font-family:var(--ui-font);
+    font-weight:600; font-size:12.5px;
+    transition:transform .08s, border-color .12s, box-shadow .12s;
+  }
+  .theme-card:hover{ transform:translateY(-1px); border-color:var(--accent); }
+  .theme-card.active{
+    border-color:var(--accent);
+    box-shadow:0 0 0 2px var(--accent-soft-strong);
+  }
+  .theme-swatches{
+    display:flex; height:26px; border-radius:7px; overflow:hidden;
+    border:1px solid var(--line);
+  }
+  .theme-swatches span{ flex:1; }
+  .theme-card .theme-name{ display:flex; align-items:center; justify-content:space-between; gap:6px; }
+  .theme-card.active .theme-name::after{ content:"✓"; color:var(--accent); font-weight:800; }
+  .appearance-row{
+    display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px 14px;
+  }
+  .app-field{
+    display:flex; flex-direction:column; gap:6px;
+    font-family:var(--ui-font); font-size:12.5px; font-weight:600; color:var(--ui-ink);
+  }
+  .app-field > span{ display:flex; justify-content:space-between; align-items:center; gap:8px; }
+  .app-field b{ font-size:12px; font-weight:700; color:var(--accent); white-space:nowrap; }
+  .app-field select{
+    font-family:var(--ui-font); font-size:13px; padding:8px 10px;
+    border-radius:9px; border:2px solid var(--line);
+    background:var(--surface); color:var(--ui-ink); outline:none; cursor:pointer;
+  }
+  .app-field select:focus{ border-color:var(--accent); }
+  .app-field input[type="range"]{ width:100%; accent-color:var(--accent); cursor:pointer; }
+  .appearance-preview{
+    padding:13px 16px; border:2px dashed var(--line); border-radius:12px;
+    background:var(--surface);
+  }
+  .preview-label{
+    font-size:10.5px; font-weight:700; letter-spacing:1.4px;
+    text-transform:uppercase; color:var(--faint); margin-bottom:5px;
+  }
+  .preview-title{
+    font-family:var(--heading-font); font-weight:700;
+    font-size:calc(var(--body-font-size) * 1.45);
+    color:var(--accent-strong); margin-bottom:3px;
+  }
+  .appearance-preview p{
+    margin:0; font-family:var(--ui-font);
+    font-size:var(--body-font-size); line-height:var(--body-line-height);
+    font-weight:var(--body-font-weight); color:var(--ui-ink);
+  }
+  .appearance-foot{
+    display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap;
+    padding:14px 20px 16px; margin-top:14px; border-top:2px dashed var(--line);
+  }
+  .appearance-btn{
+    font-family:var(--ui-font); font-size:13px; font-weight:700;
+    padding:9px 14px; border-radius:10px;
+    border:2px solid var(--border-strong);
+    background:var(--surface); color:var(--ui-ink); cursor:pointer;
+  }
+  .appearance-btn:hover{ background:var(--accent-hover); }
+  .appearance-btn.primary{ background:var(--highlight); color:var(--highlight-ink); }
+  .appearance-btn.primary:hover{ background:var(--highlight-hover); }
+  @media (max-width: 640px){
+    .appearance-row{ grid-template-columns:1fr; }
+    .appearance-head{ padding:14px 14px 12px; }
+    .appearance-body{ padding:14px 14px 4px; }
+    .appearance-foot{ padding:12px 14px 14px; }
+  }
 </style>
 </head>
 <body>
@@ -573,6 +874,7 @@
 <div id="toolbar">
   <h1><img class="brand-ico" src="data:image/png;base64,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" alt=""> Catatan Target</h1>
   <button id="btnDash" title="Buka dashboard catatan (gaya OneNote)">📊 Dashboard</button>
+  <button id="btnAppearance" title="Atur tema warna & font tulisan">🎨 Tema &amp; Font</button>
   <button class="primary" id="btnNew">+ Catatan Baru</button>
   <button id="btnClear" class="danger">Hapus Semua</button>
   <span class="count" id="count"></span>
@@ -586,6 +888,7 @@
       <input id="dashSearch" type="text" placeholder="Cari halaman..." autocomplete="off" spellcheck="false">
     </div>
     <div class="dash-top-actions">
+      <button type="button" class="dash-top-btn" id="dashAppearance" title="Atur tema warna & font tulisan">🎨 Tema</button>
       <button type="button" class="dash-top-btn accent" id="dashOpenBoard" title="Kembali ke papan sticky notes">📌 Papan Tempel</button>
       <span id="dashOverlaySlot"></span>
     </div>
@@ -674,6 +977,67 @@
   </div>
 </div>
 
+<div id="appearanceModal" class="appearance-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="appearanceTitle">
+  <div class="appearance-card" role="document">
+    <div class="appearance-head">
+      <div>
+        <h2 id="appearanceTitle">🎨 Tema &amp; Tulisan</h2>
+        <p class="appearance-sub">Atur warna tampilan, font, ukuran, dan jarak baris. Pengaturan tersimpan otomatis di perangkat ini.</p>
+      </div>
+      <button type="button" id="appearanceClose" class="appearance-close" title="Tutup" aria-label="Tutup">✕</button>
+    </div>
+    <div class="appearance-body">
+      <section class="appearance-section">
+        <h3>Tema Warna</h3>
+        <div id="themeGrid" class="theme-grid"></div>
+      </section>
+      <section class="appearance-section">
+        <h3>Font Tulisan</h3>
+        <div class="appearance-row">
+          <label class="app-field">
+            <span>Font isi &amp; antarmuka</span>
+            <select id="appBodyFont"></select>
+          </label>
+          <label class="app-field">
+            <span>Font judul &amp; catatan tempel</span>
+            <select id="appHeadingFont"></select>
+          </label>
+        </div>
+      </section>
+      <section class="appearance-section">
+        <h3>Ukuran &amp; Gaya</h3>
+        <div class="appearance-row">
+          <label class="app-field">
+            <span>Ukuran teks catatan <b id="appFontSizeVal">15.5px</b></span>
+            <input id="appFontSize" type="range" min="12" max="24" step="0.5">
+          </label>
+          <label class="app-field">
+            <span>Jarak baris <b id="appLineHeightVal">1.7</b></span>
+            <input id="appLineHeight" type="range" min="1.2" max="2.2" step="0.05">
+          </label>
+          <label class="app-field">
+            <span>Ukuran tulisan sticky note <b id="appNoteFontSizeVal">15px</b></span>
+            <input id="appNoteFontSize" type="range" min="12" max="24" step="0.5">
+          </label>
+          <label class="app-field">
+            <span>Ketebalan teks</span>
+            <select id="appFontWeight"></select>
+          </label>
+        </div>
+      </section>
+      <div class="appearance-preview" aria-hidden="true">
+        <div class="preview-label">Pratinjau</div>
+        <div class="preview-title">Judul halaman catatan</div>
+        <p>Contoh tulisan untuk melihat font, ukuran, dan jarak baris yang kamu pilih. <b>Target minggu ini:</b> selesaikan satu hal penting setiap hari.</p>
+      </div>
+    </div>
+    <div class="appearance-foot">
+      <button type="button" id="appearanceReset" class="appearance-btn">↺ Reset ke Default</button>
+      <button type="button" id="appearanceDone" class="appearance-btn primary">Selesai</button>
+    </div>
+  </div>
+</div>
+
 <div id="toast" role="status" aria-live="polite"></div>
 
 <script src="../shared/core.js"></script>
@@ -684,6 +1048,7 @@
     STORAGE_KEYS, NOTE_COLORS, SEC_COLORS, NOTE_INK, HOME, BOARD,
     uid, escHtml, htmlToText, fmtDate, wordCount, pagePreview,
     createPageNote, defaultNotes, defaultDashState, normalizeDashState, CHECKLIST_HTML,
+    THEME_PRESETS, FONT_FAMILIES, FONT_WEIGHTS, defaultAppearance, normalizeAppearance,
   } = window.SketchCore;
 
   const board = document.getElementById('board');
@@ -1305,11 +1670,174 @@
     saveDashNow();
   }
 
+  // ============================================================
+  //  TAMPILAN: TEMA WARNA & TIPOGRAFI
+  // ============================================================
+  const APP_KEY = STORAGE_KEYS.APPEARANCE;
+  let appearance = null;
+
+  function loadAppearance(){
+    try{
+      const raw = localStorage.getItem(APP_KEY);
+      if(raw) return normalizeAppearance(JSON.parse(raw));
+    }catch(e){}
+    return defaultAppearance();
+  }
+
+  function saveAppearance(){
+    try{ localStorage.setItem(APP_KEY, JSON.stringify(appearance)); }catch(e){}
+  }
+
+  function fontById(id){
+    return FONT_FAMILIES.find(f => f.id === id) || FONT_FAMILIES[0];
+  }
+
+  function applyAppearance(){
+    const root = document.documentElement;
+    const theme = THEME_PRESETS.find(t => t.id === appearance.theme) || THEME_PRESETS[0];
+    Object.keys(theme.palette).forEach(key => {
+      const cssVar = '--' + key.replace(/[A-Z]/g, m => '-' + m.toLowerCase());
+      root.style.setProperty(cssVar, theme.palette[key]);
+    });
+    root.style.setProperty('--ui-font', fontById(appearance.bodyFont).stack);
+    root.style.setProperty('--heading-font', fontById(appearance.headingFont).stack);
+    root.style.setProperty('--body-font-size', appearance.fontSize + 'px');
+    root.style.setProperty('--body-line-height', String(appearance.lineHeight));
+    root.style.setProperty('--body-font-weight', String(appearance.fontWeight));
+    root.style.setProperty('--note-font-size', appearance.noteFontSize + 'px');
+    root.dataset.theme = theme.id;
+    root.dataset.themeDark = theme.dark ? '1' : '0';
+  }
+
+  function renderThemeGrid(){
+    const box = $('themeGrid');
+    box.innerHTML = '';
+    THEME_PRESETS.forEach(theme => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'theme-card' + (appearance.theme === theme.id ? ' active' : '');
+      btn.dataset.theme = theme.id;
+      btn.title = 'Pakai tema ' + theme.name;
+      btn.setAttribute('aria-pressed', appearance.theme === theme.id ? 'true' : 'false');
+      btn.innerHTML =
+        '<span class="theme-swatches">' +
+        theme.preview.map(c => '<span style="background:' + escHtml(c) + '"></span>').join('') +
+        '</span>' +
+        '<span class="theme-name">' + escHtml(theme.name) + '</span>';
+      btn.addEventListener('click', () => {
+        appearance.theme = theme.id;
+        applyAppearance();
+        saveAppearance();
+        renderThemeGrid();
+      });
+      box.appendChild(btn);
+    });
+  }
+
+  function syncAppearanceControls(){
+    $('appBodyFont').value = appearance.bodyFont;
+    $('appHeadingFont').value = appearance.headingFont;
+    $('appFontSize').value = appearance.fontSize;
+    $('appLineHeight').value = appearance.lineHeight;
+    $('appNoteFontSize').value = appearance.noteFontSize;
+    $('appFontWeight').value = String(appearance.fontWeight);
+    $('appFontSizeVal').textContent = appearance.fontSize + 'px';
+    $('appLineHeightVal').textContent = String(Number(appearance.lineHeight.toFixed(2)));
+    $('appNoteFontSizeVal').textContent = appearance.noteFontSize + 'px';
+  }
+
+  function fillAppearanceSelect(id, items){
+    const sel = $(id);
+    sel.innerHTML = '';
+    items.forEach(item => {
+      const opt = document.createElement('option');
+      opt.value = String(item.value != null ? item.value : item.id);
+      opt.textContent = item.label != null ? item.label : item.name;
+      sel.appendChild(opt);
+    });
+  }
+
+  function initAppearance(){
+    appearance = loadAppearance();
+    fillAppearanceSelect('appBodyFont', FONT_FAMILIES);
+    fillAppearanceSelect('appHeadingFont', FONT_FAMILIES);
+    fillAppearanceSelect('appFontWeight', FONT_WEIGHTS);
+    applyAppearance();
+    syncAppearanceControls();
+    renderThemeGrid();
+
+    $('appBodyFont').addEventListener('change', e => {
+      appearance.bodyFont = e.target.value;
+      applyAppearance();
+      saveAppearance();
+    });
+    $('appHeadingFont').addEventListener('change', e => {
+      appearance.headingFont = e.target.value;
+      applyAppearance();
+      saveAppearance();
+    });
+    $('appFontSize').addEventListener('input', e => {
+      appearance.fontSize = Number(e.target.value);
+      applyAppearance();
+      saveAppearance();
+      $('appFontSizeVal').textContent = appearance.fontSize + 'px';
+    });
+    $('appLineHeight').addEventListener('input', e => {
+      appearance.lineHeight = Number(e.target.value);
+      applyAppearance();
+      saveAppearance();
+      $('appLineHeightVal').textContent = String(Number(appearance.lineHeight.toFixed(2)));
+    });
+    $('appNoteFontSize').addEventListener('input', e => {
+      appearance.noteFontSize = Number(e.target.value);
+      applyAppearance();
+      saveAppearance();
+      $('appNoteFontSizeVal').textContent = appearance.noteFontSize + 'px';
+    });
+    $('appFontWeight').addEventListener('change', e => {
+      appearance.fontWeight = Number(e.target.value);
+      applyAppearance();
+      saveAppearance();
+    });
+    $('appearanceReset').addEventListener('click', () => {
+      appearance = defaultAppearance();
+      applyAppearance();
+      saveAppearance();
+      syncAppearanceControls();
+      renderThemeGrid();
+      toast('Tampilan dikembalikan ke default');
+    });
+
+    const modal = $('appearanceModal');
+    const openAppearance = () => {
+      syncAppearanceControls();
+      renderThemeGrid();
+      modal.classList.remove('hidden');
+      $('appearanceClose').focus();
+    };
+    const closeAppearance = () => {
+      modal.classList.add('hidden');
+    };
+    $('btnAppearance').addEventListener('click', openAppearance);
+    $('dashAppearance').addEventListener('click', openAppearance);
+    $('appearanceClose').addEventListener('click', closeAppearance);
+    $('appearanceDone').addEventListener('click', closeAppearance);
+    modal.addEventListener('mousedown', e => {
+      if(e.target === modal) closeAppearance();
+    });
+    document.addEventListener('keydown', e => {
+      if(e.key === 'Escape' && !modal.classList.contains('hidden')) closeAppearance();
+    });
+    window.__sketchOpenAppearance = openAppearance;
+    window.__sketchCloseAppearance = closeAppearance;
+  }
+
   // dipakai oleh shell desktop (Electron) untuk kembali ke papan tempel
   window.__sketchShowBoard = closeDashboard;
   window.__sketchOpenDashboard = openDashboard;
 
   // ---------- init ----------
+  initAppearance();
   load();
   render();
   initDashboard();
