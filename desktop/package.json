@@ -1,7 +1,7 @@
 {
   "name": "sketch-sticky-notes-desktop",
   "productName": "Sketch Sticky Notes",
-  "version": "1.1.2",
+  "version": "1.2.0",
   "private": true,
   "description": "Sketch Sticky Notes desktop overlay (Electron) - memakai UI web & shared core yang sama",
   "author": "240705008-cloud",

@@ -1053,8 +1053,8 @@
       <div id="dashHome">
         <div class="home-hero">
           <div>
-            <h2>Selamat datang di Catatan Target 👋</h2>
-            <p>Dashboard pribadimu: kelola bagian dan halaman catatan seperti OneNote, lalu tempel halaman penting ke Papan Tempel agar menempel di desktop.</p>
+            <h2 id="homeHeroTitle">Tulis idemu, wujudkan targetmu! ✨</h2>
+            <p>Setiap catatan kecil adalah langkah besar menuju targetmu. Mulai dari halaman baru, susun rencana, lalu tempel hal penting di papan agar targetmu selalu di depan mata.</p>
           </div>
           <div class="home-hero-actions">
             <button type="button" id="homeNewPage">+ Halaman Baru</button>
@@ -1288,6 +1288,20 @@
     render();
   }
 
+  // ---------- skala papan saat jendela desktop di-Restore Down ----------
+  function boardFullWidth(){
+    return (typeof window.__sketchFullWidth === 'number' && window.__sketchFullWidth > 0)
+      ? window.__sketchFullWidth : window.innerWidth;
+  }
+  function boardFullHeight(){
+    return (typeof window.__sketchFullHeight === 'number' && window.__sketchFullHeight > 0)
+      ? window.__sketchFullHeight : window.innerHeight;
+  }
+  function boardScaleFactor(){
+    return (typeof window.__sketchBoardScale === 'number' && window.__sketchBoardScale > 0)
+      ? window.__sketchBoardScale : 1;
+  }
+
   // ---------- drag ----------
   let currentDragId = null;
   function makeDraggable(el, id){
@@ -1302,11 +1316,12 @@
       const origX = d.x, origY = d.y;
 
       function onMove(ev){
-        d.x = origX + (ev.clientX - startX);
-        d.y = origY + (ev.clientY - startY);
+        const scale = boardScaleFactor();
+        d.x = origX + (ev.clientX - startX) / scale;
+        d.y = origY + (ev.clientY - startY) / scale;
         // clamp biar tidak terlalu jauh keluar
-        d.x = Math.max(-120, Math.min(window.innerWidth-80, d.x));
-        d.y = Math.max(60, Math.min(window.innerHeight-80, d.y));
+        d.x = Math.max(-120, Math.min(boardFullWidth()-80, d.x));
+        d.y = Math.max(60, Math.min(boardFullHeight()-80, d.y));
         el.style.left = d.x+'px';
         el.style.top = d.y+'px';
       }
@@ -1326,8 +1341,8 @@
   document.getElementById('btnNew').onclick = () => {
     const n = {
       id: uid(),
-      x: 90 + Math.random()*(window.innerWidth-400),
-      y: 110 + Math.random()*(window.innerHeight-350),
+      x: 90 + Math.random()*Math.max(200, boardFullWidth()-400),
+      y: 110 + Math.random()*Math.max(160, boardFullHeight()-350),
       rot: +(Math.random()*7-3.5).toFixed(1),
       color: COLORS[Math.floor(Math.random()*COLORS.length)],
       text: ''
@@ -1770,6 +1785,18 @@
   }
 
   function renderHome(){
+    // kata penyemangat harian ala OneNote di beranda
+    const cheers = [
+      'Tulis idemu, wujudkan targetmu! ✨',
+      'Satu catatan hari ini, satu langkah lebih dekat ke impianmu! 🚀',
+      'Ide besar selalu dimulai dari catatan kecil. Ayo mulai! 📝',
+      'Rencanakan hari ini, raih pencapaianmu besok! 💪',
+      'Jangan tunggu semangat—mulai dari satu halaman baru! 🌟'
+    ];
+    const dayIndex = Math.floor(Date.now() / 86400000) % cheers.length;
+    const heroTitle = $('homeHeroTitle');
+    if(heroTitle) heroTitle.textContent = cheers[dayIndex];
+
     const pages = dashState.pages.slice().sort((a, b) => b.updated - a.updated);
     const totalWords = dashState.pages.reduce((n, p) => n + wordCount(htmlToText(p.html)), 0);
     const stats = [

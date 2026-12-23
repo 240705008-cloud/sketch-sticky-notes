@@ -13,6 +13,8 @@ app.setPath(
 );
 
 let win = null;
+let restoredDown = false;
+let workAreaBounds = null;
 
 // Saat dikemas (electron-builder), file web/ dan shared/ berada di dalam app.asar
 // tepat di samping main.js. Saat dijalankan dari repo (npm start), keduanya ada
@@ -21,6 +23,7 @@ const baseDir = app.isPackaged ? __dirname : path.join(__dirname, '..');
 
 function createWindow() {
   const { workArea } = screen.getPrimaryDisplay();
+  workAreaBounds = { x: workArea.x, y: workArea.y, width: workArea.width, height: workArea.height };
 
   win = new BrowserWindow({
     x: workArea.x,
@@ -31,12 +34,12 @@ function createWindow() {
     frame: false,
     resizable: false,
     movable: false,
-    minimizable: false,
+    minimizable: true,
     maximizable: false,
     fullscreenable: false,
     hasShadow: false,
     alwaysOnTop: true,
-    skipTaskbar: true,
+    skipTaskbar: false,
     show: false,
     backgroundColor: '#00000000',
     title: 'Sketch Sticky Notes',
@@ -64,9 +67,56 @@ function createWindow() {
     win.setIgnoreMouseEvents(true, { forward: true });
   });
 
+  win.webContents.on('did-finish-load', sendWindowState);
+
+  // Kembali dari minimize (klik ikon di taskbar): pulihkan mode klik-tembus / jendela
+  win.on('restore', () => {
+    if (!win || win.isDestroyed()) return;
+    win.setIgnoreMouseEvents(restoredDown ? false : true, { forward: !restoredDown });
+    sendWindowState();
+  });
+
   win.on('closed', () => {
     win = null;
+    restoredDown = false;
   });
+}
+
+function sendWindowState() {
+  if (!win || win.isDestroyed()) return;
+  win.webContents.send('window-state', {
+    restored: restoredDown,
+    ignoring: restoredDown ? false : true,
+    fullBounds: workAreaBounds,
+  });
+}
+
+// Restore Down: ubah overlay layar penuh menjadi jendela kecil di tengah layar
+// (bisa dipindah & diubah ukurannya), lalu kembalikan ke layar penuh.
+function toggleRestoreDown() {
+  if (!win || win.isDestroyed() || !workAreaBounds) return;
+  if (!restoredDown) {
+    restoredDown = true;
+    const wa = workAreaBounds;
+    const w = Math.min(wa.width - 60, Math.max(760, Math.min(1180, Math.round(wa.width * 0.72))));
+    const h = Math.min(wa.height - 60, Math.max(520, Math.min(780, Math.round(wa.height * 0.72))));
+    win.setResizable(true);
+    win.setMovable(true);
+    win.setBounds({
+      x: Math.round(wa.x + (wa.width - w) / 2),
+      y: Math.round(wa.y + (wa.height - h) / 2),
+      width: w,
+      height: h,
+    });
+    win.setIgnoreMouseEvents(false);
+  } else {
+    restoredDown = false;
+    win.setResizable(false);
+    win.setMovable(false);
+    win.setBounds(workAreaBounds);
+    win.setIgnoreMouseEvents(true, { forward: true });
+  }
+  sendWindowState();
 }
 
 ipcMain.on('set-ignore-mouse-events', (_event, ignore) => {
@@ -82,12 +132,23 @@ ipcMain.on('quit-app', () => {
   app.quit();
 });
 
+ipcMain.on('win-minimize', () => {
+  if (!win || win.isDestroyed()) return;
+  win.minimize();
+});
+
+ipcMain.on('win-toggle-restored', () => {
+  toggleRestoreDown();
+});
+
 const gotLock = app.requestSingleInstanceLock();
 if (!gotLock) {
   app.quit();
 } else {
   app.on('second-instance', () => {
-    if (win) win.showInactive();
+    if (!win) return;
+    if (win.isMinimized()) win.restore();
+    win.showInactive();
   });
 
   app.whenReady().then(() => {

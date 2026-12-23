@@ -24,7 +24,7 @@ Semua platform berbagi **satu inti bersama** di `shared/core.js`: konstanta warn
 - **Bagian** berwarna di kolom kiri (seperti tab section OneNote): tambah, ganti nama lewat tombol **✎** (atau klik 2x), dan hapus lewat tombol **✕** — semua tombol selalu tampil dan bisa diklik.
 - **Daftar halaman** per bagian dengan cuplikan isi & tanggal diubah; pencarian halaman lintas bagian; tombol hapus **✕** selalu tampil di setiap halaman.
 - **Editor halaman**: judul, format tebal/miring/garis bawah/coret, daftar poin & bernomor, judul/subjudul/kutipan/paragraf, hapus format, dan **checklist** yang bisa dicentang.
-- **Beranda**: statistik (halaman, bagian, catatan tempel, total kata), halaman terbaru, kartu bagian, dan preview catatan tempel.
+- **Beranda**: kata penyemangat harian ala OneNote di banner sambutan, statistik (halaman, bagian, catatan tempel, total kata), halaman terbaru, kartu bagian, dan preview catatan tempel.
 - **📌 Tempel ke Papan**: ubah halaman catatan menjadi sticky note di papan tempel.
 - Data dashboard tersimpan otomatis dengan kunci `sketch-dashboard-v1`.
 
@@ -41,7 +41,9 @@ Semua platform berbagi **satu inti bersama** di `shared/core.js`: konstanta warn
 - Tampil sebagai lapisan transparan di atas desktop; area kosong **tembus klik**.
 - Catatan & toolbar tetap interaktif dan selalu tampil di atas jendela lain; semua tombol, catatan (warna, putar, hapus), dashboard, dan panel tema/font bisa diklik.
 - Tombol **📊 Dashboard** membuka dashboard layar penuh, **📌 Papan Tempel** kembali ke catatan.
-- Tombol **✕ Keluar** untuk menutup aplikasi (data tetap tersimpan).
+- Tombol **— Minimize** menyembunyikan aplikasi ke taskbar (ikon tetap ada di taskbar untuk membukanya lagi).
+- Tombol **❐ Restore Down** mengubah overlay layar penuh menjadi jendela kecil di tengah layar — bisa dipindah (drag toolbar/top bar) dan diubah ukurannya; catatan ikut diskalakan agar tetap terlihat. Tombol berubah menjadi **□ Maximize** untuk kembali ke layar penuh.
+- Tombol **✕ Keluar** untuk menutup aplikasi (catatan tetap tersimpan).
 
 ### Versi Mobile (Expo Go)
 - **Papan Tempel**: catatan 2 kolom yang bisa digeser (drag lewat area "geser"), ditulis langsung, ganti warna, putar, dan hapus.
@@ -64,7 +66,7 @@ sketch-sticky-notes/
 │   └── Buka Versi Web.bat     # Pemanggil host-web.ps1 (Windows)
 ├── desktop/                   # Versi desktop (Electron overlay)
 │   ├── main.js                # Jendela transparan always-on-top + IPC
-│   ├── preload.js             # Klik-tembus, tombol keluar, data awal
+│   ├── preload.js             # Klik-tembus, tombol minimize/restore down/keluar, data awal
 │   ├── package.json
 │   └── package-lock.json
 ├── mobile/                    # Versi mobile (Expo / Expo Go)
@@ -122,8 +124,8 @@ npm run build:desktop
 
 Hasil build ada di `desktop/dist/`:
 
-- **`Sketch-Sticky-Notes-Setup-1.1.2.exe`** — installer Windows (x64). Bisa di-install per pengguna tanpa hak admin, membuat shortcut Desktop & Start Menu, dan punya uninstaller.
-- **`Sketch-Sticky-Notes-Portable-1.1.2.exe`** — versi portabel, cukup dijalankan langsung tanpa install.
+- **`Sketch-Sticky-Notes-Setup-1.2.0.exe`** — installer Windows (x64). Bisa di-install per pengguna tanpa hak admin, membuat shortcut Desktop & Start Menu, dan punya uninstaller.
+- **`Sketch-Sticky-Notes-Portable-1.2.0.exe`** — versi portabel, cukup dijalankan langsung tanpa install.
 - `win-unpacked/` — aplikasi hasil unpack (untuk pengecekan).
 
 Installer bersifat **self-contained** (tidak perlu Node.js, Python, atau internet). Karena belum ditandatangani dengan sertifikat code-signing berbayar, Windows SmartScreen mungkin menampilkan peringatan *"Windows protected your PC"* — pengguna cukup memilih **More info → Run anyway**. Data tetap tersimpan lokal di `%APPDATA%\SketchStickyNotes\electron-data`.
