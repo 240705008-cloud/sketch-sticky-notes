@@ -1,0 +1,37 @@
+{
+  "expo": {
+    "name": "Catatan Target",
+    "slug": "catatan-target-mobile",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "light",
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.sketchstickynotes.mobile"
+    },
+    "android": {
+      "package": "com.sketchstickynotes.mobile",
+      "adaptiveIcon": {
+        "backgroundColor": "#e7e3da",
+        "foregroundImage": "./assets/android-icon-foreground.png"
+      },
+      "softwareKeyboardLayoutMode": "resize"
+    },
+    "web": {
+      "favicon": "./assets/favicon.png"
+    },
+    "plugins": [
+      "expo-font",
+      [
+        "expo-splash-screen",
+        {
+          "image": "./assets/splash-icon.png",
+          "imageWidth": 180,
+          "resizeMode": "contain",
+          "backgroundColor": "#fdf6e3"
+        }
+      ]
+    ]
+  }
+}
