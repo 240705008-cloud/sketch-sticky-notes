@@ -65,7 +65,7 @@ function isOverUI(x, y) {
   if (dashboardOpen() || appearanceOpen()) return true;
   const el = document.elementFromPoint(x, y);
   if (!el || !el.closest) return false;
-  return !!el.closest('#toolbar, .note');
+  return !!el.closest('#toolbar, .note, button, input, textarea, select, a, label, [role="button"], [contenteditable="true"]');
 }
 
 function updateAt(x, y) {

@@ -21,8 +21,8 @@ Semua platform berbagi **satu inti bersama** di `shared/core.js`: konstanta warn
 - Data tersimpan otomatis dengan kunci `sketch-sticky-notes-v1`.
 
 ### Dashboard (gaya OneNote)
-- **Bagian** berwarna di kolom kiri (seperti tab section OneNote): tambah, ganti nama (klik 2x), hapus.
-- **Daftar halaman** per bagian dengan cuplikan isi & tanggal diubah; pencarian halaman lintas bagian.
+- **Bagian** berwarna di kolom kiri (seperti tab section OneNote): tambah, ganti nama lewat tombol **✎** (atau klik 2x), dan hapus lewat tombol **✕** — semua tombol selalu tampil dan bisa diklik.
+- **Daftar halaman** per bagian dengan cuplikan isi & tanggal diubah; pencarian halaman lintas bagian; tombol hapus **✕** selalu tampil di setiap halaman.
 - **Editor halaman**: judul, format tebal/miring/garis bawah/coret, daftar poin & bernomor, judul/subjudul/kutipan/paragraf, hapus format, dan **checklist** yang bisa dicentang.
 - **Beranda**: statistik (halaman, bagian, catatan tempel, total kata), halaman terbaru, kartu bagian, dan preview catatan tempel.
 - **📌 Tempel ke Papan**: ubah halaman catatan menjadi sticky note di papan tempel.
@@ -32,13 +32,14 @@ Semua platform berbagi **satu inti bersama** di `shared/core.js`: konstanta warn
 
 - Tombol **🎨 Tema & Font** di papan tempel dan **🎨 Tema** di header dashboard membuka panel pengaturan tampilan.
 - **8 tema warna siap pakai**: Ungu Klasik, Terang Biru, Gelap Malam, Krem Hangat, Hijau Mint, Merah Muda, Biru Samudra, dan Senja Oranye.
-- **Font tulisan**: font isi/antarmuka dan font judul/catatan tempel bisa dipilih terpisah (Sistem/Segoe UI, Tulisan Tangan/Segoe Print, Comic Sans MS, Georgia, Trebuchet MS, Verdana, Arial, Courier New).
-- **Ukuran & gaya**: ukuran teks catatan (12–24px), jarak baris (1.2–2.2), ukuran tulisan sticky note (12–24px), dan ketebalan teks (Normal–Tebal), lengkap dengan pratinjau langsung.
+- **Font tulisan**: font isi/antarmuka dan font judul/catatan tempel bisa dipilih terpisah lewat **tombol pilihan font yang langsung bisa diklik** (Sistem/Segoe UI, Tulisan Tangan/Segoe Print, Comic Sans MS, Georgia, Trebuchet MS, Verdana, Arial, Courier New).
+- **Ukuran & gaya**: ukuran teks catatan (12–24px), jarak baris (1.2–2.2), ukuran tulisan sticky note (12–24px), dan ketebalan teks (Normal–Tebal) lewat tombol pilihan, slider, serta tombol **− / +**; dilengkapi pratinjau langsung.
+- Tombol **Reset ke Default** dan **Selesai** selalu terlihat di bagian bawah panel (footer tetap) sehingga semua fitur bisa diklik tanpa perlu menggulir.
 - Pengaturan tersimpan otomatis di perangkat dengan kunci `sketch-appearance-v1`; tombol **Reset ke Default** mengembalikan tampilan awal.
 
 ### Versi Desktop (Electron overlay)
 - Tampil sebagai lapisan transparan di atas desktop; area kosong **tembus klik**.
-- Catatan & toolbar tetap interaktif dan selalu tampil di atas jendela lain.
+- Catatan & toolbar tetap interaktif dan selalu tampil di atas jendela lain; semua tombol, catatan (warna, putar, hapus), dashboard, dan panel tema/font bisa diklik.
 - Tombol **📊 Dashboard** membuka dashboard layar penuh, **📌 Papan Tempel** kembali ke catatan.
 - Tombol **✕ Keluar** untuk menutup aplikasi (data tetap tersimpan).
 
@@ -121,8 +122,8 @@ npm run build:desktop
 
 Hasil build ada di `desktop/dist/`:
 
-- **`Sketch-Sticky-Notes-Setup-1.1.0.exe`** — installer Windows (x64). Bisa di-install per pengguna tanpa hak admin, membuat shortcut Desktop & Start Menu, dan punya uninstaller.
-- **`Sketch-Sticky-Notes-Portable-1.1.0.exe`** — versi portabel, cukup dijalankan langsung tanpa install.
+- **`Sketch-Sticky-Notes-Setup-1.1.1.exe`** — installer Windows (x64). Bisa di-install per pengguna tanpa hak admin, membuat shortcut Desktop & Start Menu, dan punya uninstaller.
+- **`Sketch-Sticky-Notes-Portable-1.1.1.exe`** — versi portabel, cukup dijalankan langsung tanpa install.
 - `win-unpacked/` — aplikasi hasil unpack (untuk pengecekan).
 
 Installer bersifat **self-contained** (tidak perlu Node.js, Python, atau internet). Karena belum ditandatangani dengan sertifikat code-signing berbayar, Windows SmartScreen mungkin menampilkan peringatan *"Windows protected your PC"* — pengguna cukup memilih **More info → Run anyway**. Data tetap tersimpan lokal di `%APPDATA%\SketchStickyNotes\electron-data`.
