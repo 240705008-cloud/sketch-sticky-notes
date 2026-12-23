@@ -60,9 +60,14 @@ function appearanceOpen() {
   return !!(m && !m.classList.contains('hidden'));
 }
 
+function dialogOpen() {
+  const d = document.getElementById('sketchDialog');
+  return !!(d && !d.classList.contains('hidden'));
+}
+
 function isOverUI(x, y) {
-  // saat dashboard atau modal pengaturan terbuka, seluruh jendela interaktif
-  if (dashboardOpen() || appearanceOpen()) return true;
+  // saat dashboard, modal pengaturan, atau dialog terbuka, seluruh jendela interaktif
+  if (dashboardOpen() || appearanceOpen() || dialogOpen()) return true;
   const el = document.elementFromPoint(x, y);
   if (!el || !el.closest) return false;
   return !!el.closest('#toolbar, .note, button, input, textarea, select, a, label, [role="button"], [contenteditable="true"]');

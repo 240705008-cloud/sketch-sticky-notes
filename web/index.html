@@ -766,6 +766,57 @@
   .note .footer .time:hover{ background:var(--accent-hover); }
   #toast{ font-family:var(--ui-font); background:var(--toast-bg); color:var(--toast-ink); }
 
+  /* ---------- dialog konfirmasi / input (pengganti prompt & confirm) ---------- */
+  .sketch-dialog-backdrop{
+    position:fixed; inset:0; z-index:26000;
+    display:flex; align-items:center; justify-content:center;
+    padding:18px; background:var(--modal-backdrop);
+    backdrop-filter:blur(3px);
+  }
+  .sketch-dialog-backdrop.hidden{ display:none; }
+  .sketch-dialog-card{
+    width:min(430px,100%); max-height:calc(100vh - 36px); overflow-y:auto;
+    padding:18px 20px 16px;
+    background:var(--paper); color:var(--ui-ink);
+    border:2px solid var(--border-strong);
+    border-radius:16px 6px 16px 6px;
+    box-shadow:6px 6px 0 var(--shadow);
+    font-family:var(--ui-font);
+  }
+  .sketch-dialog-card h2{
+    margin:0 0 6px; font-family:var(--heading-font);
+    font-size:22px; line-height:1.25; color:var(--accent-strong);
+  }
+  .sketch-dialog-msg{
+    margin:0 0 12px; font-size:13px; line-height:1.55;
+    color:var(--muted); white-space:pre-line;
+  }
+  #sketchDialogInput{
+    width:100%; padding:10px 12px;
+    border:2px solid var(--line); border-radius:10px;
+    background:var(--surface); color:var(--ui-ink);
+    font-family:var(--ui-font); font-size:14px; outline:none;
+  }
+  #sketchDialogInput:focus{ border-color:var(--accent); }
+  #sketchDialogInput.invalid{
+    border-color:var(--danger-ink);
+    box-shadow:0 0 0 2px var(--danger-bg);
+  }
+  .sketch-dialog-error{ margin-top:6px; font-size:12px; color:var(--danger-ink); }
+  .sketch-dialog-error:empty{ display:none; }
+  .sketch-dialog-actions{ display:flex; justify-content:flex-end; gap:8px; margin-top:14px; }
+  .dialog-btn{
+    font-family:var(--ui-font); font-size:13px; font-weight:700;
+    padding:8px 14px; border-radius:10px;
+    border:2px solid var(--border-strong);
+    background:var(--surface); color:var(--ui-ink); cursor:pointer;
+  }
+  .dialog-btn:hover{ background:var(--accent-hover); }
+  .dialog-btn.primary{ background:var(--highlight); color:var(--highlight-ink); }
+  .dialog-btn.primary:hover{ background:var(--highlight-hover); }
+  .dialog-btn.danger{ background:var(--danger-bg); color:var(--danger-ink); border-color:var(--danger-ink); }
+  .dialog-btn.danger:hover{ filter:brightness(.96); }
+
   /* ---------- modal Tema & Tulisan ---------- */
   .appearance-backdrop{
     position:fixed; inset:0; z-index:25000;
@@ -1098,6 +1149,21 @@
   </div>
 </div>
 
+<div id="sketchDialog" class="sketch-dialog-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="sketchDialogTitle" aria-describedby="sketchDialogMessage">
+  <div class="sketch-dialog-card" role="document">
+    <h2 id="sketchDialogTitle">Judul</h2>
+    <p id="sketchDialogMessage" class="sketch-dialog-msg"></p>
+    <div id="sketchDialogField">
+      <input id="sketchDialogInput" type="text" autocomplete="off" spellcheck="false">
+      <div id="sketchDialogError" class="sketch-dialog-error" role="alert"></div>
+    </div>
+    <div class="sketch-dialog-actions">
+      <button type="button" id="sketchDialogCancel" class="dialog-btn">Batal</button>
+      <button type="button" id="sketchDialogOk" class="dialog-btn primary">OK</button>
+    </div>
+  </div>
+</div>
+
 <div id="toast" role="status" aria-live="polite"></div>
 
 <script src="../shared/core.js"></script>
@@ -1275,12 +1341,18 @@
     },0);
   };
 
-  document.getElementById('btnClear').onclick = () => {
+  document.getElementById('btnClear').onclick = async () => {
     if(!notes.length) return;
-    if(confirm('Yakin hapus semua catatan?')){
+    const ok = await showConfirm({
+      title: 'Hapus Semua Catatan?',
+      message: 'Semua ' + notes.length + ' catatan di papan tempel akan dihapus. Tindakan ini tidak bisa dibatalkan.',
+      okLabel: 'Hapus Semua'
+    });
+    if(ok){
       notes = [];
       save();
       render();
+      toast('Semua catatan dihapus');
     }
   };
 
@@ -1300,6 +1372,106 @@
     t.classList.add('show');
     clearTimeout(toastTimer);
     toastTimer = setTimeout(() => t.classList.remove('show'), 2300);
+  }
+
+  // ---------- dialog dalam aplikasi (pengganti prompt/confirm yang tidak didukung Electron) ----------
+  let dialogResolve = null;
+  let dialogMode = 'prompt';
+
+  function openSketchDialog(opts){
+    return new Promise(resolve => {
+      if(dialogResolve){
+        const prev = dialogResolve;
+        dialogResolve = null;
+        prev(dialogMode === 'confirm' ? false : null);
+      }
+      dialogResolve = resolve;
+      dialogMode = opts.mode === 'confirm' ? 'confirm' : 'prompt';
+      const modal = $('sketchDialog');
+      const input = $('sketchDialogInput');
+      const okBtn = $('sketchDialogOk');
+      $('sketchDialogTitle').textContent = opts.title || '';
+      $('sketchDialogMessage').textContent = opts.message || '';
+      $('sketchDialogMessage').style.display = opts.message ? '' : 'none';
+      $('sketchDialogField').style.display = dialogMode === 'prompt' ? '' : 'none';
+      input.value = opts.defaultValue || '';
+      input.placeholder = opts.placeholder || '';
+      input.maxLength = opts.maxLength || 80;
+      input.classList.remove('invalid');
+      $('sketchDialogError').textContent = '';
+      okBtn.textContent = opts.okLabel || (dialogMode === 'confirm' ? 'Ya, Lanjutkan' : 'Simpan');
+      okBtn.classList.toggle('danger', !!opts.danger);
+      okBtn.classList.toggle('primary', !opts.danger);
+      $('sketchDialogCancel').textContent = opts.cancelLabel || 'Batal';
+      modal.classList.remove('hidden');
+      setTimeout(() => {
+        if(dialogMode === 'prompt'){ input.focus(); input.select(); }
+        else okBtn.focus();
+      }, 0);
+    });
+  }
+
+  function closeSketchDialog(result){
+    const modal = $('sketchDialog');
+    if(modal.classList.contains('hidden')) return;
+    modal.classList.add('hidden');
+    const resolve = dialogResolve;
+    dialogResolve = null;
+    if(resolve) resolve(result);
+  }
+
+  function submitSketchDialog(){
+    const modal = $('sketchDialog');
+    if(modal.classList.contains('hidden')) return;
+    if(dialogMode === 'prompt'){
+      const input = $('sketchDialogInput');
+      const value = input.value.trim();
+      if(!value){
+        input.classList.add('invalid');
+        $('sketchDialogError').textContent = 'Nama tidak boleh kosong.';
+        input.focus();
+        return;
+      }
+      closeSketchDialog(value);
+    } else {
+      closeSketchDialog(true);
+    }
+  }
+
+  function showPrompt(opts){
+    return openSketchDialog(Object.assign({ mode: 'prompt' }, opts));
+  }
+
+  function showConfirm(opts){
+    return openSketchDialog(Object.assign({ mode: 'confirm', danger: true }, opts));
+  }
+
+  function initSketchDialog(){
+    const modal = $('sketchDialog');
+    const input = $('sketchDialogInput');
+    $('sketchDialogOk').addEventListener('click', submitSketchDialog);
+    $('sketchDialogCancel').addEventListener('click', () => closeSketchDialog(dialogMode === 'confirm' ? false : null));
+    input.addEventListener('input', () => {
+      input.classList.remove('invalid');
+      $('sketchDialogError').textContent = '';
+    });
+    input.addEventListener('keydown', e => {
+      if(e.key === 'Enter'){
+        e.preventDefault();
+        submitSketchDialog();
+      }
+    });
+    modal.addEventListener('mousedown', e => {
+      if(e.target === modal) closeSketchDialog(dialogMode === 'confirm' ? false : null);
+    });
+    document.addEventListener('keydown', e => {
+      if(e.key === 'Escape' && !modal.classList.contains('hidden')){
+        e.preventDefault();
+        e.stopPropagation();
+        closeSketchDialog(dialogMode === 'confirm' ? false : null);
+      }
+    }, true);
+    window.__sketchShowDialog = openSketchDialog;
   }
 
   function loadDashState(){
@@ -1443,10 +1615,17 @@
     renderDashboard();
   }
 
-  function renameSection(id){
+  async function renameSection(id){
     const s = getSection(id);
     if(!s) return;
-    const name = prompt('Ganti nama bagian:', s.name);
+    const name = await showPrompt({
+      title: 'Ganti Nama Bagian',
+      message: 'Masukkan nama baru untuk bagian "' + s.name + '".',
+      defaultValue: s.name,
+      placeholder: 'Nama bagian',
+      okLabel: 'Simpan Nama',
+      maxLength: 40
+    });
     if(name && name.trim()){
       s.name = name.trim().slice(0, 40);
       saveDashNow();
@@ -1454,11 +1633,16 @@
     }
   }
 
-  function deleteSection(id){
+  async function deleteSection(id){
     const s = getSection(id);
     if(!s) return;
     const cnt = dashState.pages.filter(p => p.sectionId === id).length;
-    if(!confirm('Hapus bagian "' + s.name + '" beserta ' + cnt + ' halamannya?')) return;
+    const ok = await showConfirm({
+      title: 'Hapus Bagian?',
+      message: 'Bagian "' + s.name + '" beserta ' + cnt + ' halamannya akan dihapus. Tindakan ini tidak bisa dibatalkan.',
+      okLabel: 'Hapus Bagian'
+    });
+    if(!ok) return;
     dashState.sections = dashState.sections.filter(x => x.id !== id);
     dashState.pages = dashState.pages.filter(p => p.sectionId !== id);
     if(dashState.activeSection === id){
@@ -1469,8 +1653,15 @@
     renderDashboard();
   }
 
-  function addSection(){
-    const name = prompt('Nama bagian / buku catatan baru:', 'Bagian Baru');
+  async function addSection(){
+    const name = await showPrompt({
+      title: 'Bagian Baru',
+      message: 'Beri nama bagian / buku catatan baru:',
+      defaultValue: 'Bagian Baru',
+      placeholder: 'Nama bagian',
+      okLabel: 'Tambah Bagian',
+      maxLength: 40
+    });
     if(!name || !name.trim()) return;
     const color = SEC_COLORS[dashState.sections.length % SEC_COLORS.length];
     const s = { id: uid(), name: name.trim().slice(0, 40), color };
@@ -1523,10 +1714,15 @@
     if(t) t.focus();
   }
 
-  function deletePage(id){
+  async function deletePage(id){
     const p = getPage(id);
     if(!p) return;
-    if(!confirm('Hapus halaman "' + (p.title || '(Tanpa judul)') + '"?')) return;
+    const ok = await showConfirm({
+      title: 'Hapus Halaman?',
+      message: 'Halaman "' + (p.title || '(Tanpa judul)') + '" akan dihapus. Tindakan ini tidak bisa dibatalkan.',
+      okLabel: 'Hapus Halaman'
+    });
+    if(!ok) return;
     dashState.pages = dashState.pages.filter(x => x.id !== id);
     if(dashState.activePage === id){
       const rest = dashState.pages.filter(x => x.sectionId === p.sectionId).sort((a, b) => b.updated - a.updated);
@@ -1737,6 +1933,7 @@
     dashState = loadDashState();
     if(!dashState.activeSection) dashState.activeSection = HOME;
     if(!('activePage' in dashState)) dashState.activePage = null;
+    initSketchDialog();
     bindDashboardEvents();
     openDashboard();
     saveDashNow();

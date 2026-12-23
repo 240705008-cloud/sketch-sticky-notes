@@ -122,8 +122,8 @@ npm run build:desktop
 
 Hasil build ada di `desktop/dist/`:
 
-- **`Sketch-Sticky-Notes-Setup-1.1.1.exe`** — installer Windows (x64). Bisa di-install per pengguna tanpa hak admin, membuat shortcut Desktop & Start Menu, dan punya uninstaller.
-- **`Sketch-Sticky-Notes-Portable-1.1.1.exe`** — versi portabel, cukup dijalankan langsung tanpa install.
+- **`Sketch-Sticky-Notes-Setup-1.1.2.exe`** — installer Windows (x64). Bisa di-install per pengguna tanpa hak admin, membuat shortcut Desktop & Start Menu, dan punya uninstaller.
+- **`Sketch-Sticky-Notes-Portable-1.1.2.exe`** — versi portabel, cukup dijalankan langsung tanpa install.
 - `win-unpacked/` — aplikasi hasil unpack (untuk pengecekan).
 
 Installer bersifat **self-contained** (tidak perlu Node.js, Python, atau internet). Karena belum ditandatangani dengan sertifikat code-signing berbayar, Windows SmartScreen mungkin menampilkan peringatan *"Windows protected your PC"* — pengguna cukup memilih **More info → Run anyway**. Data tetap tersimpan lokal di `%APPDATA%\SketchStickyNotes\electron-data`.
