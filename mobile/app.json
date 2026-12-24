@@ -32,6 +32,12 @@
           "backgroundColor": "#fdf6e3"
         }
       ]
-    ]
+    ],
+    "extra": {
+      "eas": {
+        "projectId": "6a45d6e7-c498-4c6a-8854-c33c1a3ccbae"
+      }
+    },
+    "owner": "rahmad_sriyanto"
   }
 }

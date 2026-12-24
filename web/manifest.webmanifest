@@ -1,0 +1,26 @@
+{
+  "name": "Catatan Target — Sketch Sticky Notes",
+  "short_name": "Catatan Target",
+  "description": "Sticky notes sketsa & dashboard gaya OneNote untuk mencatat target dan rencana.",
+  "lang": "id",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#e7e3da",
+  "theme_color": "#4a1d6e",
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
