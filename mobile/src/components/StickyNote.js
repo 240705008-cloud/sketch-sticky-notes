@@ -9,6 +9,7 @@ import {
   View,
 } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
+import { Clipboard } from 'react-native';
 import { HAND_REG, NOTE_INK } from '../theme';
 
 // Catatan tempel selalu memakai kertas berwarna terang + tinta gelap,
@@ -29,6 +30,7 @@ export default function StickyNote({
 }) {
   const [text, setText] = useState(note.text || '');
   const [dragging, setDragging] = useState(false);
+  const [ejected, setEjected] = useState(false);
 
   const clampX = (x, bw, w) => {
     const maxX = Math.max(4, bw - w - 4);
@@ -73,19 +75,57 @@ export default function StickyNote({
 
   const panResponder = useRef(
     PanResponder.create({
-      onStartShouldSetPanResponder: () => true,
-      onMoveShouldSetPanResponder: () => true,
-      onPanResponderTerminationRequest: () => false,
+      onStartShouldSetPanResponder: () => {
+        // Allow pan to start
+        setDragging(true);
+        setEjected(false);
+        // Reset drag distance tracker
+        dragStartRef.current = {
+          x: posRef.current.x,
+          y: posRef.current.y,
+        };
+        return true;
+      },
+      onMoveShouldSetPanResponder: (event) => {
+        // Only start drag if user moves more than 8px (prevents press from being captured)
+        const dx = Math.abs(event.dx);
+        const dy = Math.abs(event.dy);
+        return dx > 8 || dy > 8;
+      },
       onPanResponderGrant: () => {
         draggingRef.current = true;
         startRef.current = { ...posRef.current };
+        dragStartRef.current = {
+          x: posRef.current.x,
+          y: posRef.current.y,
+        };
         setDragging(true);
+        setEjected(false);
         const l = latest.current;
         l.onBringToFront && l.onBringToFront(l.note.id);
         l.onDragStateChange && l.onDragStateChange(true);
       },
-      onPanResponderMove: (_, gesture) => {
+      onPanResponderMove: (event, gesture) => {
+        if (ejected.current) return;
         const l = latest.current;
+        // Calculate drag distance from start
+        const dx = Math.abs(gesture.dx);
+        const dy = Math.abs(gesture.dy);
+        // Check if dragged past threshold toward edge (80px from center)
+        const boardCenterX = l.boardWidth / 2;
+        const boardCenterY = (l.maxY || 9999) / 2;
+        const distFromCenterX = Math.abs(posRef.current.x - boardCenterX);
+        const distFromCenterY = Math.abs(posRef.current.y - boardCenterY);
+        // If dragged past 80px threshold toward edge, eject
+        if (!ejected.current && (distFromCenterX > 80 || distFromCenterY > 80)) {
+          ejected.current = true;
+          // Copy text to clipboard
+          Clipboard.setString(note.text || '').then(() => {
+            // Feedback rendered via opacity change
+          }).catch(() => {
+            // Clipboard not available, continue without
+          });
+        }
         const nx = clampX(startRef.current.x + gesture.dx, l.boardWidth, l.width);
         const limitY = Math.max(8, (l.maxY || 9999) - l.height);
         const ny = Math.min(Math.max(4, startRef.current.y + gesture.dy), limitY);
@@ -93,7 +133,31 @@ export default function StickyNote({
         setPos({ x: nx, y: ny });
       },
       onPanResponderRelease: (_, gesture) => {
-        finishDrag(gesture);
+        // If ejected, finish without drag behavior - keep ejected state visible
+        if (ejected.current) {
+          setDragging(false);
+          // Dont reset ejected - keep it visible as "copied" state
+          // Finish drag to reset position state
+          finishDrag(gesture);
+          return;
+        }
+        // If user didn't move far enough, treat as press (Pressable onPress will fire)
+        // If moved far enough, finish drag
+        const dx = Math.abs(gesture.dx);
+        const dy = Math.abs(gesture.dy);
+        if (dx <= 8 && dy <= 8) {
+          // Short movement - treat as press, let Pressable handle it
+          // Reset dragging state so UI goes back to normal
+          draggingRef.current = false;
+          setDragging(false);
+          posRef.current = {
+            x: clampX(startRef.current.x, (latest.current).boardWidth, (latest.current).width),
+            y: Math.max(4, (latest.current).note.y ?? 8),
+          };
+          setPos({ x: clampX(startRef.current.x, (latest.current).boardWidth, (latest.current).width), y: Math.max(4, (latest.current).note.y ?? 8) });
+        } else {
+          finishDrag(gesture);
+        }
       },
       onPanResponderTerminate: (_, gesture) => {
         finishDrag(gesture);
@@ -136,8 +200,9 @@ export default function StickyNote({
           width,
           height,
           backgroundColor: note.color || '#ffe066',
+          opacity: ejected.current ? 0.5 : 1,
           transform: [{ rotate: `${note.rot || 0}deg` }],
-          zIndex: dragging ? 999 : 1,
+          zIndex: ejected.current ? 50 : (dragging ? 999 : 1),
         },
         dragging && styles.noteDragging,
       ]}
